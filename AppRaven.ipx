@@ -1,15 +1,13 @@
-
 #!name=AppRaven 自动提取与同步
-#!desc=自动提取兑换链接，支持自定义 Collection ID
-
+#!desc=自动提取兑换链接，支持自定义同步范围、应用筛选和 Collection ID
 
 [Argument]
 syncRange = select,"新增同步","全部同步",tag=同步范围
 appFilter = select,"仅同步有兑换链接的","全部同步",tag=应用筛选
-collectionId = input,收藏列表ID,tag=Collection ID,desc=填写目标收藏列表 ID
+collectionId = input,"150886464",tag=Collection ID,desc=填写目标收藏列表 ID
 
 [Mitm]
 hostname = appraven.net
 
 [Script]
-http-response ^https:\/\/appraven\.net\/ script-path=https://raw.githubusercontent.com/drzzw/loon/refs/heads/main/AppRaven.js, requires-body=true, timeout=60
+http-response ^https:\/\/appraven\.net\/appraven\/graphql script-path=https://raw.githubusercontent.com/drzzw/loon/refs/heads/main/AppRaven.js, argument={syncRange,appFilter,collectionId}, requires-body=true, timeout=60, tag=AppRaven 自动提取同步
