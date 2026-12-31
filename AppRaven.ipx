@@ -12,4 +12,4 @@ collectionId = input,收藏列表ID,tag=Collection ID,desc=填写目标收藏列
 hostname = appraven.net
 
 [Script]
-http-response ^https:\/\/appraven\.net\/appraven\/graphql script-path=https://raw.githubusercontent.com/drzzw/loon/refs/heads/main/AppRaven.js, requires-body=true, timeout=60
+http-response ^https:\/\/appraven\.net\/ script-path=https://raw.githubusercontent.com/drzzw/loon/refs/heads/main/AppRaven.js, requires-body=true, timeout=60
